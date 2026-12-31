@@ -1,0 +1,11 @@
+partner,trade_flow,expected_rows,present_rows,missing_rows,total_value_usd,completeness_pct
+China,Export,180,179,1,206982281904.662,99.44
+China,Import,180,175,5,50197191883.588,97.22
+India,Export,180,170,10,81271358663.979,94.44
+India,Import,180,152,28,1643458832.078,84.44
+Japan,Export,180,175,5,62880988199.874,97.22
+Japan,Import,180,175,5,5588788162.826,97.22
+South Korea,Export,180,178,2,30771139898.081,98.89
+South Korea,Import,180,168,12,2936903324.764,93.33
+United States,Export,180,164,16,75971378178.497,91.11
+United States,Import,180,179,1,3973037556.491,99.44
