@@ -1,0 +1,14 @@
+{
+  "total_pairs": 150,
+  "eligible_pairs": 134,
+  "ineligible_pairs": 16,
+  "small_base_pairs": 10,
+  "weights": {
+    "export": 0.35,
+    "growth": 0.3,
+    "consistency": 0.2,
+    "completeness": 0.15
+  },
+  "best_k": 3,
+  "best_silhouette": 0.3057
+}

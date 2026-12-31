@@ -1,0 +1,4 @@
+scenario,common_pairs,spearman_rho,top5_overlap,top10_overlap,max_rank_shift,note
+A_no_2025,132,0.7658,4,6,99,Hapus tahun 2025 (periode 2020-2024)
+B_export_plus_100pct,134,0.9999,4,10,5,Rank #6 (7202-China) tahun 2025 dinaikkan 100%
+C_drop_growth,134,0.7242,3,6,96,"Hapus indikator pertumbuhan (CAGR), bobot 3 indikator lain dinormalisasi ulang"
