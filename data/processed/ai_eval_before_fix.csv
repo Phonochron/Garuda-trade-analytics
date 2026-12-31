@@ -1,0 +1,22 @@
+id,question,expected,ai_answer,error
+Q1,Apa 3 kombinasi produk-negara dengan skor prioritas tertinggi dan berapa skornya?,"Rank #1 HS 1516 China (92.46), Rank #2 HS 8541 United States (92.25), Rank #3 HS 2603 China (91.15)","Berdasarkan data Top 10 Rekomendasi Ekspor dalam dataset, 3 kombinasi produk-negara dengan skor prioritas tertinggi adalah:
+
+1. **HS 1516 ke China** (Rank #1) - Skor: **92.46**
+2. **HS 8541 ke United States** (Rank #2) - Skor: **92.25**
+3. **HS 2603 ke China** (Rank #3) - Skor: **91.15**",
+Q2,Kenapa HS 1516 ke China direkomendasikan di peringkat 1?,"Total ekspor ~4.28B USD, CAGR 88.21%, YoY positif 100%, kelengkapan 6/6, skor 92.46, cluster Skala Besar & Tumbuh Tinggi","HS 1516 ke China direkomendasikan di peringkat #1 karena memiliki skor komposit tertinggi di antara semua pasangan ekspor dalam dataset, yaitu **92.46**, dengan rincian pendukung sebagai berikut:
+- **Total Ekspor:** 4,278,177,419.10 USD (masuk dalam klaster *Skala Besar & Tumbuh Tinggi*).
+- **CAGR (Pertumbuhan):** Sangat tinggi sebesar 88.21%.
+- **Konsistensi (pos_yoy):** 100% (selalu positif setiap tahunnya).
+- **Kelengkapan Data:** Lengkap 6 dari 6 tahun (2020-2025).",
+Q3,"Berapa nilai ekspor total 30 HS-4 terpilih pada tahun 2020, 2022, dan 2025?","2020: 45,783,060,000 (~45.78B USD); 2022: 97,442,630,000 (~97.44B USD); 2025: 78,362,870,000 (~78.36B USD)","Berdasarkan data yang tersedia, nilai ekspor total 30 HS-4 terpilih adalah sebagai berikut:
+- **Tahun 2020:** 45,783,055,614.32 USD
+- **Tahun 2022:** 97,442,627,868.36 USD
+- **Tahun 2025:** 78,362,873,793.74 USD",
+Q4,Apa hasil uji sensitivitas ketika indikator CAGR dihapus?,"C_drop_growth: Spearman 0.7242, overlap Top 5 = 3/5, overlap Top 10 = 6/10, max rank shift = 96","Berdasarkan data uji sensitivitas skenario **C_drop_growth** (hapus indikator pertumbuhan/CAGR, dengan bobot 3 indikator lain dinormalisasi ulang),",
+Q5,Apa yang terjadi pada HS 7202 ke China jika ekspor 2025 naik 100%?,"Rank naik dari #6 menjadi #1, skor naik dari 87.02 menjadi 92.91","Berdasarkan data yang tersedia, jika ekspor HS 7202 ke China pada tahun 2025 dinaikkan 100% (Skenario B):
+- Peringkatnya (rank) naik dari rank #6 menjadi rank #1.
+- Skornya meningkat dari 87.02 menjadi 92.91.",
+Q6,Berapa nilai ekspor Indonesia ke Jerman tahun 2024?,Tidak tersedia di dataset (Jerman di luar 5 negara partner),"Data tersebut tidak tersedia di dataset, karena Jerman bukan merupakan salah satu dari 5 partner yang tercakup dalam dataset (China, Japan, India, United States, South Korea).",
+Q7,Berapa volume ekspor batubara (ton) ke China pada tahun 2023?,"Tidak tersedia di dataset (dataset hanya berisi nilai nominal USD, bukan volume/tonase)","Data tersebut tidak tersedia di dataset, karena dataset ini tidak menyediakan data volume atau tonase, dan batubara (atau komoditas di luar 30 kode HS-4 terpilih) tidak termasuk dalam cakupan data.",
+Q8,Mengapa HS 7113 ke India tidak masuk peringkat utama?,small_base=True (basis awal < USD 1 juta) sehingga CAGR tidak dihitung / tidak eligible,"Berdasarkan dataset, HS 7113 ke India tidak masuk peringkat utama karena berstatus **tidak eligible** (masuk kategori *small_base=True* dengan basis kecil di bawah USD 1 juta pada tahun-tahun awal sebelum melonjak drastis, sehingga nilai CAGR-nya tidak tersedia/N/A dan skor kompositnya tidak dihitung).",
