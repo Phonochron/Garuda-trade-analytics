@@ -1350,13 +1350,13 @@ def main():
                 )
 
         with tab2:
-            q = st.text_input("Cari HS-4, nama produk, atau partner", "")
+            q = st.text_input("Cari HS-4, nama produk, atau partner", "", max_chars=80)
             tbl = elig.copy()
             if q.strip():
                 mask = (
-                    tbl["hs_code"].str.contains(q, case=False, na=False)
-                    | tbl["produk"].str.contains(q, case=False, na=False)
-                    | tbl["partner"].str.contains(q, case=False, na=False)
+                    tbl["hs_code"].str.contains(q, case=False, na=False, regex=False)
+                    | tbl["produk"].str.contains(q, case=False, na=False, regex=False)
+                    | tbl["partner"].str.contains(q, case=False, na=False, regex=False)
                 )
                 tbl = tbl[mask]
             cols = ["rank", "hs_code", "produk_short", "partner", "total_export_usd", "cagr_pct", "pos_yoy_ratio", "completeness_ratio", "composite_score", "cluster_label"]
@@ -1803,6 +1803,7 @@ def render_floating_ai():
                     "Pertanyaan",
                     placeholder="Ketik pertanyaan Anda...",
                     label_visibility="collapsed",
+                    max_chars=500,
                 )
             with fc2:
                 submitted = st.form_submit_button("Kirim", type="primary", use_container_width=True)

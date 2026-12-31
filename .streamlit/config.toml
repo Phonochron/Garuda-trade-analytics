@@ -6,5 +6,10 @@ secondaryBackgroundColor="#FFFFFF"
 textColor="#14181F"
 font="sans serif"
 
+[client]
+showErrorDetails=false
+
 [server]
 headless=true
+enableCORS=true
+enableXsrfProtection=true

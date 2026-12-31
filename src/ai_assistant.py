@@ -217,7 +217,8 @@ def ask_gemini(question, context=None, history=None, max_retries=2):
     user_payload = f"[DATA REFERENSI]\n{context}\n\n[PESAN PENGGUNA]\n{question}" if use_data else question
     contents.append({"role": "user", "parts": [{"text": user_payload}]})
 
-    url = f"{API_BASE}/{model}:generateContent?key={api_key}"
+    url = f"{API_BASE}/{model}:generateContent"
+    headers = {"x-goog-api-key": api_key}
     payload = {
         "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": contents,
@@ -227,7 +228,7 @@ def ask_gemini(question, context=None, history=None, max_retries=2):
     last_err = None
     for attempt in range(max_retries):
         try:
-            resp = _SESSION.post(url, json=payload, timeout=25)
+            resp = _SESSION.post(url, headers=headers, json=payload, timeout=25)
             if resp.status_code == 200:
                 data = resp.json()
                 cands = data.get("candidates", [])
@@ -244,8 +245,8 @@ def ask_gemini(question, context=None, history=None, max_retries=2):
                 last_err = f"HTTP {resp.status_code} (server sibuk sementara)"
                 time.sleep(1.5 * (attempt + 1))
                 continue
-            return None, f"HTTP {resp.status_code}: {resp.text[:220]}"
-        except requests.RequestException as exc:
-            last_err = str(exc)
+            return None, f"Gagal menghubungi layanan AI (HTTP {resp.status_code})."
+        except requests.RequestException:
+            last_err = "Koneksi ke layanan AI gagal sementara."
             time.sleep(1.2)
     return None, last_err
